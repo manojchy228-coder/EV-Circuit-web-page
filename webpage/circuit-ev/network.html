@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charging Network — Circuit</title>
+  <meta name="description" content="Explore Circuit's four charging networks: urban hubs, highway superchargers, home partners and workplace charging.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="page-surface">
+    <header class="site-header">
+      <nav class="nav-bar wrap" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <span class="bolt">⚡</span> Circuit
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="network.html" aria-current="page">Charging Network</a></li>
+          <li><a href="signup.html">Join Circuit</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Coverage</p>
+          <h1>The Circuit charging network</h1>
+          <p>
+            Four ways to charge, one membership. Select any network below to
+            see live figures and what to expect &mdash; each panel opens
+            with a click or the Enter/Space key.
+          </p>
+        </div>
+
+        <div class="card-grid" style="grid-template-columns: 1fr;">
+
+          <!-- Station 1 -->
+          <div class="station-card">
+            <button type="button" class="station-toggle" aria-expanded="false" aria-controls="panel-urban">
+              <span class="title">
+                <span class="icon" aria-hidden="true">🏙️</span>
+                <h3>Urban Hubs</h3>
+              </span>
+              <span class="meta">860 locations</span>
+              <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="station-panel" id="panel-urban">
+              <p>
+                Fast chargers in city car parks, retail sites and street
+                bays, designed for top-ups while you run errands.
+              </p>
+              <div class="grid-2">
+                <div class="stat"><span class="value">50 kW</span><span class="label">Typical speed</span></div>
+                <div class="stat"><span class="value">15&ndash;30 min</span><span class="label">Typical stop</span></div>
+                <div class="stat"><span class="value">£0.42/kWh</span><span class="label">Member rate</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Station 2 -->
+          <div class="station-card">
+            <button type="button" class="station-toggle" aria-expanded="false" aria-controls="panel-highway">
+              <span class="title">
+                <span class="icon" aria-hidden="true">🛣️</span>
+                <h3>Highway Superchargers</h3>
+              </span>
+              <span class="meta">340 locations</span>
+              <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="station-panel" id="panel-highway">
+              <p>
+                High-power sites every 40 miles on major routes, built for
+                long trips with minimal detour.
+              </p>
+              <div class="grid-2">
+                <div class="stat"><span class="value">150&ndash;350 kW</span><span class="label">Typical speed</span></div>
+                <div class="stat"><span class="value">10&ndash;20 min</span><span class="label">10%&rarr;80% charge</span></div>
+                <div class="stat"><span class="value">£0.58/kWh</span><span class="label">Member rate</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Station 3 -->
+          <div class="station-card">
+            <button type="button" class="station-toggle" aria-expanded="false" aria-controls="panel-home">
+              <span class="title">
+                <span class="icon" aria-hidden="true">🏠</span>
+                <h3>Home Partners</h3>
+              </span>
+              <span class="meta">Installed at your address</span>
+              <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="station-panel" id="panel-home">
+              <p>
+                A smart charger installed at your home by a Circuit-approved
+                electrician, billed through your Circuit membership.
+              </p>
+              <div class="grid-2">
+                <div class="stat"><span class="value">7 kW</span><span class="label">Typical speed</span></div>
+                <div class="stat"><span class="value">6&ndash;8 hrs</span><span class="label">Overnight full charge</span></div>
+                <div class="stat"><span class="value">£0.24/kWh</span><span class="label">Off-peak member rate</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Station 4 -->
+          <div class="station-card">
+            <button type="button" class="station-toggle" aria-expanded="false" aria-controls="panel-work">
+              <span class="title">
+                <span class="icon" aria-hidden="true">🏢</span>
+                <h3>Workplace Charging</h3>
+              </span>
+              <span class="meta">600+ partner sites</span>
+              <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="station-panel" id="panel-work">
+              <p>
+                Charge while you're at your desk. Available at partner
+                offices, business parks and shared workspaces.
+              </p>
+              <div class="grid-2">
+                <div class="stat"><span class="value">22 kW</span><span class="label">Typical speed</span></div>
+                <div class="stat"><span class="value">2&ndash;4 hrs</span><span class="label">Typical top-up</span></div>
+                <div class="stat"><span class="value">£0.30/kWh</span><span class="label">Member rate</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="brand" style="font-size:1.1rem;"><span class="bolt">⚡</span> Circuit</p>
+          <small>&copy; 2026 Circuit EV Charging Network. Coursework demo project.</small>
+        </div>
+        <div>
+          <small>support@circuit-ev.example &nbsp;|&nbsp; 0800 123 4567</small>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

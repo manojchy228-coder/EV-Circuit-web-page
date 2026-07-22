@@ -1,0 +1,533 @@
+/* =========================================================
+   Circuit — EV Charging Network
+   Design tokens
+   ========================================================= */
+:root {
+  --bg: #1B1526;
+  --bg-alt: #241B33;
+  --surface: #2C2140;
+  --text: #F3F0FA;
+  --muted: #B8AECB;
+  --accent-violet: #7C5CFF;
+  --accent-violet-dark: #5F3FE0;
+  --accent-mint: #3ADBB0;
+  --accent-amber: #F4B740;
+  --danger: #FF6B6B;
+  --success: #3ADBB0;
+
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  --radius: 14px;
+  --max-width: 1120px;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: url("../images/bg-circuit.svg");
+  background-repeat: repeat;
+  background-size: 240px 240px;
+  line-height: 1.6;
+}
+
+/* Dark overlay so text stays readable over the tiled background */
+.page-surface {
+  background: linear-gradient(180deg, rgba(27,21,38,0.94), rgba(27,21,38,0.97));
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+
+p { margin: 0 0 1em; color: var(--muted); }
+
+a { color: var(--accent-mint); }
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.station-card:focus-visible {
+  outline: 3px solid var(--accent-amber);
+  outline-offset: 3px;
+}
+
+/* Skip link for keyboard/screen-reader users */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  background: var(--accent-amber);
+  color: #1B1526;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+}
+
+/* =========================================================
+   Header / Nav — Flexbox
+   ========================================================= */
+header.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(27, 21, 38, 0.88);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(124, 92, 255, 0.25);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand .bolt { color: var(--accent-mint); }
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  position: relative;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--text);
+  background: rgba(124, 92, 255, 0.18);
+}
+
+/* the "charge bar" underline — signature motif re-used across the site */
+.charge-bar {
+  height: 4px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+  position: relative;
+}
+.charge-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, var(--accent-violet), var(--accent-mint));
+  animation: charge-sweep 2.6s ease-in-out infinite;
+}
+@keyframes charge-sweep {
+  0%   { transform: translateX(-100%); }
+  50%  { transform: translateX(150%); }
+  100% { transform: translateX(150%); }
+}
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero {
+  padding: 72px 0 56px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero .eyebrow {
+  font-family: var(--font-mono);
+  color: var(--accent-mint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+.hero .lede {
+  font-size: 1.05rem;
+  max-width: 46ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.btn-primary {
+  background: var(--accent-mint);
+  color: #10231D;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(58, 219, 176, 0.3);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.btn-ghost:hover {
+  border-color: var(--accent-violet);
+  background: rgba(124,92,255,0.12);
+}
+
+.cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+
+/* Voltage readout panel — signature hero element */
+.readout {
+  background: var(--surface);
+  border: 1px solid rgba(124,92,255,0.3);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.readout .charge-bar { margin: 14px 0 6px; }
+.readout-figures {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  margin-top: 18px;
+}
+.readout-figures div span.value {
+  display: block;
+  font-size: 1.6rem;
+  color: var(--accent-mint);
+  font-weight: 500;
+}
+.readout-figures div span.label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* =========================================================
+   Section / Cards — Grid
+   ========================================================= */
+section { padding: 56px 0; }
+
+.section-head {
+  max-width: 60ch;
+  margin-bottom: 32px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover { transform: translateY(-4px); border-color: rgba(124,92,255,0.4); }
+.card h3 { color: var(--accent-mint); font-size: 1.05rem; }
+.card .icon { font-size: 1.6rem; }
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.steps .step {
+  flex: 1 1 220px;
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.steps .step .num {
+  font-family: var(--font-mono);
+  color: var(--accent-violet);
+  font-size: 0.85rem;
+}
+
+/* =========================================================
+   Network page — clickable/expandable station cards
+   ========================================================= */
+.station-card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.station-toggle {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.station-toggle:hover { background: rgba(124,92,255,0.08); }
+
+.station-toggle .title { display: flex; align-items: center; gap: 12px; }
+.station-toggle .title .icon { font-size: 1.4rem; }
+.station-toggle .title h3 { margin: 0; font-family: var(--font-display); }
+.station-toggle .meta { color: var(--muted); font-size: 0.85rem; font-family: var(--font-mono); }
+
+.station-toggle .chevron {
+  transition: transform 0.3s ease;
+  color: var(--accent-mint);
+}
+.station-card.is-open .station-toggle .chevron { transform: rotate(180deg); }
+
+.station-panel {
+  display: none;
+  padding: 0 22px 22px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.station-panel .grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.station-panel .stat {
+  background: var(--bg-alt);
+  border-radius: 10px;
+  padding: 14px;
+}
+.station-panel .stat .value {
+  font-family: var(--font-mono);
+  color: var(--accent-mint);
+  font-size: 1.2rem;
+  display: block;
+}
+.station-panel .stat .label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* =========================================================
+   Forms — Web Form page
+   ========================================================= */
+.form-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+fieldset {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin: 0 0 20px;
+}
+legend {
+  font-family: var(--font-display);
+  padding: 0 8px;
+  color: var(--accent-mint);
+}
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.required-star { color: var(--accent-amber); }
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: var(--bg-alt);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+}
+.field textarea { resize: vertical; min-height: 90px; }
+
+.field input:invalid[data-touched="true"],
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea {
+  border-color: var(--danger);
+}
+
+.error-msg {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 6px;
+  min-height: 1.1em;
+}
+
+.checkbox-group { display: flex; flex-direction: column; gap: 10px; }
+.checkbox-row { display: flex; align-items: flex-start; gap: 10px; }
+.checkbox-row input { margin-top: 3px; }
+
+.plan-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.plan-options label {
+  background: var(--bg-alt);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.plan-options input:checked + span,
+.plan-options label:has(input:checked) {
+  color: var(--accent-mint);
+}
+.plan-options label:has(input:checked) {
+  border-color: var(--accent-mint);
+}
+
+#form-status {
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-weight: 500;
+  display: none;
+}
+#form-status.visible { display: block; }
+#form-status.success { background: rgba(58,219,176,0.15); color: var(--accent-mint); border: 1px solid var(--accent-mint); }
+#form-status.error { background: rgba(255,107,107,0.12); color: var(--danger); border: 1px solid var(--danger); }
+
+.members-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.members-list li {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,0.06);
+  animation: entry-in 0.4s ease;
+}
+.members-list .member-name { font-weight: 600; }
+.members-list .member-meta { color: var(--muted); font-size: 0.85rem; font-family: var(--font-mono); }
+.members-list button.remove-entry {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  padding: 0;
+}
+
+@keyframes entry-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+footer.site-footer {
+  border-top: 1px solid rgba(124,92,255,0.2);
+  padding: 32px 0 40px;
+  margin-top: 40px;
+}
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-grid small { color: var(--muted); }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 780px) {
+  .hero { grid-template-columns: 1fr; }
+  .nav-links { gap: 2px; }
+  .nav-links a { padding: 8px 10px; font-size: 0.9rem; }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .charge-bar::after { animation: none; left: 0; width: 100%; opacity: 0.5; }
+  .card:hover, .btn-primary:hover { transform: none; }
+  .members-list li { animation: none; }
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Circuit — Membership Sign-up</title>
+  <meta name="description" content="Sign up for a Circuit EV charging membership.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="page-surface">
+    <header class="site-header">
+      <nav class="nav-bar wrap" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <span class="bolt">⚡</span> Circuit
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="network.html">Charging Network</a></li>
+          <li><a href="signup.html" aria-current="page">Join Circuit</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="wrap">
+        <div class="section-head" style="max-width:720px; margin-left:auto; margin-right:auto; text-align:center;">
+          <p class="eyebrow">Membership</p>
+          <h1>Join Circuit</h1>
+          <p>Tell us about you and your EV, choose a plan, and you're in. All fields marked <span class="required-star">*</span> are required.</p>
+        </div>
+
+        <div class="form-layout">
+          <form id="signup-form" novalidate>
+
+            <fieldset>
+              <legend>Your details</legend>
+
+              <div class="field">
+                <label for="name">Full name <span class="required-star">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+                <div class="error-msg" id="name-error" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label for="email">Email address <span class="required-star">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+                <div class="error-msg" id="email-error" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone number <span class="required-star">*</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phone-error">
+                <div class="error-msg" id="phone-error" aria-live="polite"></div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Your vehicle</legend>
+
+              <div class="field">
+                <label for="vehicle">Vehicle make &amp; model <span class="required-star">*</span></label>
+                <input type="text" id="vehicle" name="vehicle" placeholder="e.g. Nissan Leaf" required aria-describedby="vehicle-error">
+                <div class="error-msg" id="vehicle-error" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <span id="habits-label">When do you usually charge? <span class="required-star">*</span></span>
+                <div class="checkbox-group" role="group" aria-labelledby="habits-label" aria-describedby="habits-error">
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="habits" value="home-overnight">
+                    <span>At home, overnight</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="habits" value="work-daytime">
+                    <span>At work, during the day</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="habits" value="highway-trips">
+                    <span>On long trips, at highway superchargers</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="habits" value="urban-topups">
+                    <span>Ad-hoc top-ups around town</span>
+                  </label>
+                </div>
+                <div class="error-msg" id="habits-error-anchor" aria-live="polite"></div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Choose a plan</legend>
+              <div class="plan-options" role="radiogroup" aria-describedby="plan-error-anchor">
+                <label>
+                  <input type="radio" name="plan" value="Home">
+                  <span>Home &mdash; £9/mo</span>
+                </label>
+                <label>
+                  <input type="radio" name="plan" value="Commuter">
+                  <span>Commuter &mdash; £19/mo</span>
+                </label>
+                <label>
+                  <input type="radio" name="plan" value="Unlimited">
+                  <span>Unlimited &mdash; £39/mo</span>
+                </label>
+              </div>
+              <div class="error-msg" id="plan-error-anchor" aria-live="polite"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Anything else?</legend>
+              <div class="field" style="margin-bottom:0;">
+                <label for="notes">Notes (optional)</label>
+                <textarea id="notes" name="notes" placeholder="Accessibility needs, preferred charger type, questions..."></textarea>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label class="checkbox-row" for="terms">
+                <input type="checkbox" id="terms" name="terms" required aria-describedby="terms-error-anchor">
+                <span>I agree to the Circuit membership terms and privacy policy. <span class="required-star">*</span></span>
+              </label>
+              <div class="error-msg" id="terms-error-anchor" aria-live="polite"></div>
+            </div>
+
+            <div id="form-status" role="status" aria-live="polite"></div>
+
+            <div class="cta-row">
+              <button type="submit" class="btn btn-primary">Submit application</button>
+            </div>
+          </form>
+
+          <div>
+            <h2>Recent sign-ups (this device)</h2>
+            <p id="members-empty">No sign-ups saved on this device yet &mdash; submit the form above to see it appear here.</p>
+            <ul class="members-list" id="members-list" aria-live="polite"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="brand" style="font-size:1.1rem;"><span class="bolt">⚡</span> Circuit</p>
+          <small>&copy; 2026 Circuit EV Charging Network. Coursework demo project.</small>
+        </div>
+        <div>
+          <small>support@circuit-ev.example &nbsp;|&nbsp; 0800 123 4567</small>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
